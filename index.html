@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Weed Inc: Lite</title>
+<title>Big Bud's Weed Dispensary</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@500;700;800&display=swap">
 <style>
@@ -1327,7 +1327,7 @@ function put(id,key,html){if(sig[id]===key)return;sig[id]=key;$(id).innerHTML=ht
 function renderHeader(){
   const pm=perMin(),r=bagRange(S.up.bags,S.sel);
   put('hdr',[clock(),Math.floor(S.heat),isShut(),S.debt,homeName(),S.cash,S.earned,S.rep,S.open,S.stock.length,pm,S.up.bags,S.sel,resetArmed].join('|'),`
-  <div class="row" style="justify-content:space-between"><div class="row"><div class="brand-dot">♧</div><div><div class="brand">WEED INC: LITE</div><div class="nm-subtitle">NIGHT MARKET</div></div></div><div class="row"><span class="pill">🕐 ${clock()}</span><button class="btn-reset" data-act="shopToggle">${S.open?'CLOSE SHOP':'OPEN SHOP'}</button><span class="pill ${isShut()?'shut':S.open?'open':'closed'}">${isShut()?'SHUT':S.open?'OPEN':'CLOSED'}</span><button class="btn-reset ${resetArmed?'armed':''}" data-act="reset">${resetArmed?'AGAIN?':'RESET'}</button></div></div>
+  <div class="row" style="justify-content:space-between;flex-wrap:wrap"><div class="row"><div class="brand-dot">♧</div><div><div class="brand">BIG BUD'S WEED DISPENSARY</div><div class="nm-subtitle">NIGHT MARKET</div></div></div><div class="row"><span class="pill">🕐 ${clock()}</span><button class="btn-reset" data-act="shopToggle">${S.open?'CLOSE SHOP':'OPEN SHOP'}</button><span class="pill ${isShut()?'shut':S.open?'open':'closed'}">${isShut()?'SHUT':S.open?'OPEN':'CLOSED'}</span><button class="btn-reset ${resetArmed?'armed':''}" data-act="reset">${resetArmed?'AGAIN?':'RESET'}</button></div></div>
   <div class="nm-dash"><div class="nm-register"><div class="cash">${money(S.cash)}</div><small><span>▣ ${S.stock.length} bags</span><span>♛ Rep ${S.rep}</span></small></div><div class="nm-heat"><span class="lbl">Heat</span><b>${Math.floor(S.heat)}%</b><div class="bar"><i style="width:${S.heat}%"></i></div></div></div>
   <details class="nm-detail" ${headerExpanded?'open':''}><summary>Business details · ${money(pm)}/min</summary><div class="chips"><span class="chip">${homeName()}</span><span class="chip">Earned ${money(S.earned)}</span><span class="chip">×${repMult(S.rep).toFixed(2)} rep price</span><span class="chip">Bags Lv${S.up.bags}</span>${S.debt?`<span class="chip">Debt ${money(S.debt)}</span>`:''}</div><div class="inv">SEEDS: ${KEYS.map(k=>`${SEEDS[k].name} ${S.seeds[k]}`).join(' • ')} • PLANTING <b>${SEEDS[S.sel].name} [${r.min}–${r.max} bags]</b></div></details>`);
 }
